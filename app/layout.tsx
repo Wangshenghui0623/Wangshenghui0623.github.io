@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { headers } from "next/headers";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -13,31 +12,26 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export async function generateMetadata(): Promise<Metadata> {
-  const requestHeaders = await headers();
-  const host = requestHeaders.get("x-forwarded-host") ?? requestHeaders.get("host");
-  const protocol = requestHeaders.get("x-forwarded-proto") ?? (host?.includes("localhost") ? "http" : "https");
-  const origin = host ? `${protocol}://${host}` : "https://shenghui-wang.com";
+const origin = process.env.NEXT_PUBLIC_SITE_URL ?? "https://wangshenghui0623.github.io";
 
-  return {
-    metadataBase: new URL(origin),
+export const metadata: Metadata = {
+  metadataBase: new URL(origin),
+  title: "Shenghui Wang | Environmental Systems & AI Researcher",
+  description:
+    "Shenghui Wang researches sustainability through data, networks and artificial intelligence. Available in Chinese, Japanese and English.",
+  openGraph: {
     title: "Shenghui Wang | Environmental Systems & AI Researcher",
-    description:
-      "Shenghui Wang researches sustainability through data, networks and artificial intelligence. Available in Chinese, Japanese and English.",
-    openGraph: {
-      title: "Shenghui Wang | Environmental Systems & AI Researcher",
-      description: "Researching Sustainability through Data, Networks and AI.",
-      type: "website",
-      images: [{ url: `${origin}/og.png`, width: 1536, height: 1024, alt: "Shenghui Wang — Environmental Systems & AI Researcher" }],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: "Shenghui Wang | Environmental Systems & AI Researcher",
-      description: "Researching Sustainability through Data, Networks and AI.",
-      images: [`${origin}/og.png`],
-    },
-  };
-}
+    description: "Researching Sustainability through Data, Networks and AI.",
+    type: "website",
+    images: [{ url: `${origin}/og.png`, width: 1536, height: 1024, alt: "Shenghui Wang — Environmental Systems & AI Researcher" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Shenghui Wang | Environmental Systems & AI Researcher",
+    description: "Researching Sustainability through Data, Networks and AI.",
+    images: [`${origin}/og.png`],
+  },
+};
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
