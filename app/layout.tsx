@@ -23,7 +23,7 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL(origin),
     title: "Shenghui Wang | Environmental Systems & AI Researcher",
     description:
-      "Shenghui Wang researches sustainability through data, networks and artificial intelligence.",
+      "Shenghui Wang researches sustainability through data, networks and artificial intelligence. Available in Chinese, Japanese and English.",
     openGraph: {
       title: "Shenghui Wang | Environmental Systems & AI Researcher",
       description: "Researching Sustainability through Data, Networks and AI.",

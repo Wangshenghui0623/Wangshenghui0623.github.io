@@ -96,6 +96,51 @@ a {
   margin-left: 4px;
 }
 
+.nav-actions {
+  align-items: center;
+  display: flex;
+  gap: 22px;
+  justify-self: end;
+}
+
+.language-switcher {
+  align-items: center;
+  background: rgba(17, 20, 18, 0.055);
+  border: 1px solid rgba(17, 20, 18, 0.09);
+  border-radius: 999px;
+  display: flex;
+  padding: 3px;
+}
+
+.language-switcher button {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  color: #68706a;
+  cursor: pointer;
+  display: flex;
+  font-family: var(--font-geist-sans), "Noto Sans SC", sans-serif;
+  font-size: 10px;
+  font-weight: 650;
+  height: 28px;
+  justify-content: center;
+  min-width: 30px;
+  padding: 0 8px;
+  transition: background 180ms ease, color 180ms ease, box-shadow 180ms ease;
+}
+
+.language-switcher button:hover,
+.language-switcher button:focus-visible {
+  color: var(--green);
+}
+
+.language-switcher button.active {
+  background: var(--white);
+  box-shadow: 0 1px 5px rgba(17, 20, 18, 0.12);
+  color: var(--ink);
+}
+
 .hero {
   min-height: 100svh;
   overflow: hidden;
@@ -768,6 +813,9 @@ footer p { margin: 0; }
 @media (max-width: 720px) {
   .nav { grid-template-columns: 1fr 1fr; height: 64px; }
   .nav-links { display: none; }
+  .nav-actions { gap: 10px; }
+  .nav-contact { display: none; }
+  .language-switcher button { height: 27px; min-width: 28px; padding: 0 7px; }
   .hero { padding-top: 110px; }
   .hero h1 { font-size: clamp(52px, 16vw, 82px); }
   .hero-intro { font-size: 15px; }
