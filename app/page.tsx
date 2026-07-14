@@ -17,6 +17,8 @@ const translations = {
     contact: "联系",
     location: "日本 · 东京 / 仙台",
     role: "环境系统与人工智能研究者",
+    displayName: "王盛辉",
+    nameReading: "Wáng Shènghuī",
     heroBefore: "利用",
     heroEmphasis: "数据、网络",
     heroAfter: "与人工智能探索可持续发展。",
@@ -92,6 +94,8 @@ const translations = {
     contact: "お問い合わせ",
     location: "日本 · 東京 / 仙台",
     role: "環境システム・AI研究者",
+    displayName: "王　盛輝",
+    nameReading: "おう　せいき",
     heroBefore: "",
     heroEmphasis: "データとネットワーク、AI",
     heroAfter: "から持続可能性を探究する。",
@@ -167,6 +171,8 @@ const translations = {
     contact: "Contact",
     location: "Tokyo / Sendai · Japan",
     role: "Environmental Systems & AI Researcher",
+    displayName: "Shenghui Wang",
+    nameReading: "",
     heroBefore: "Researching sustainability through",
     heroEmphasis: "data, networks",
     heroAfter: "and AI.",
@@ -267,7 +273,7 @@ export default function Home() {
   return (
     <main>
       <nav className="nav" aria-label={t.languageLabel}>
-        <a className="monogram" href="#top" aria-label="Shenghui Wang — home">SW</a>
+        <a className="monogram" href="#top" aria-label={`${t.displayName} — home`}>SW</a>
         <div className="nav-links">
           {t.nav.map((item, index) => <a href={`#${navTargets[index]}`} key={navTargets[index]}>{item}</a>)}
         </div>
@@ -304,14 +310,17 @@ export default function Home() {
           </div>
           <div className="identity-card" aria-label={t.role}>
             <div className="identity-top">
-              <div><p className="identity-cn">王盛辉</p><p className="identity-jp">王 盛辉（おう せいき）</p></div>
+              <div>
+                <p className="identity-cn">{t.displayName}</p>
+                {t.nameReading && <p className="identity-jp">{t.nameReading}</p>}
+              </div>
               <span className="identity-mark">SW</span>
             </div>
             <div className="identity-orbit" aria-hidden="true">
               <span className="orbit orbit-one" /><span className="orbit orbit-two" /><span className="orbit-core">S</span>
               <span className="orbit-node node-one" /><span className="orbit-node node-two" /><span className="orbit-node node-three" />
             </div>
-            <div className="identity-bottom"><p>Shenghui Wang</p><span>{t.identityRole}</span></div>
+            <div className="identity-bottom"><p>{t.identityRole}</p><span>{t.role}</span></div>
           </div>
         </div>
         <div className="hero-index" aria-hidden="true">{t.index.map((item) => <span key={item}>{item}</span>)}</div>
@@ -378,7 +387,7 @@ export default function Home() {
         <div className="contact-actions"><span>{t.contactPending}</span><a href="#top">{t.backTop} <span aria-hidden="true">↑</span></a></div>
       </section>
 
-      <footer><p>© 2026 Shenghui Wang</p><p>{t.footerFocus}</p><p>Tokyo / Sendai</p></footer>
+      <footer><p>© 2026 {t.displayName}</p><p>{t.footerFocus}</p><p>Tokyo / Sendai</p></footer>
     </main>
   );
 }
