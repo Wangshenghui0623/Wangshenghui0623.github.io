@@ -51,10 +51,6 @@ const translations = {
         school: "东北大学",
         schoolSub: "环境科学研究科 · 先端环境创成学专攻",
         degree: "环境科学硕士",
-        advisor: "导师 · 明日香壽川 教授",
-        thesisLabel: "毕业论文",
-        thesis: "日本自治体间交易中的内含CO₂转移研究",
-        thesisOriginal: "日本自治体間の交易における内包CO₂移転に関する研究",
         methods: "多区域投入产出分析 · 复杂网络分析",
       },
       {
@@ -62,10 +58,6 @@ const translations = {
         school: "高崎经济大学",
         schoolSub: "地域政策学部 · 地域づくり学科",
         degree: "地域政策学学士",
-        advisor: "导师 · 飯島明宏 教授",
-        thesisLabel: "毕业论文",
-        thesis: "不同环境教育背景下大学生环境友好行为的分类与比较——基于日本与中国大学生的问卷调查",
-        thesisOriginal: "多変量解析による異なる環境教育における大学生の環境配慮行動の分類と比較",
         methods: "问卷调查 · 因子分析 · 聚类分析",
       },
     ],
@@ -128,10 +120,6 @@ const translations = {
         school: "東北大学",
         schoolSub: "環境科学研究科 · 先端環境創成学専攻",
         degree: "環境科学修士",
-        advisor: "指導教員 · 明日香壽川 教授",
-        thesisLabel: "修士論文",
-        thesis: "日本自治体間の交易における内包CO₂移転に関する研究",
-        thesisOriginal: "Embodied CO₂ Transfers in Intermunicipal Trade in Japan",
         methods: "多地域間産業連関分析 · 複雑ネットワーク分析",
       },
       {
@@ -139,10 +127,6 @@ const translations = {
         school: "高崎経済大学",
         schoolSub: "地域政策学部 · 地域づくり学科",
         degree: "地域政策学士",
-        advisor: "指導教員 · 飯島明宏 教授",
-        thesisLabel: "卒業論文",
-        thesis: "多変量解析による異なる環境教育における大学生の環境配慮行動の分類と比較",
-        thesisOriginal: "日本・中国の大学生におけるアンケート調査から",
         methods: "アンケート調査 · 因子分析 · クラスター分析",
       },
     ],
@@ -205,10 +189,6 @@ const translations = {
         school: "Tohoku University",
         schoolSub: "Graduate School of Environmental Studies · Advanced Environmental Studies",
         degree: "Master of Environmental Studies",
-        advisor: "Supervisor · Prof. Jusen Asuka（明日香壽川 教授）",
-        thesisLabel: "Thesis",
-        thesis: "Embodied CO₂ Transfers in Intermunicipal Trade in Japan",
-        thesisOriginal: "日本自治体間の交易における内包CO₂移転に関する研究",
         methods: "Multi-regional input–output analysis · Complex network analysis",
       },
       {
@@ -216,10 +196,6 @@ const translations = {
         school: "Takasaki City University of Economics",
         schoolSub: "Faculty of Regional Policy · Department of Regional Development",
         degree: "Bachelor of Regional Policy",
-        advisor: "Supervisor · Prof. Akihiro Iijima（飯島明宏 教授）",
-        thesisLabel: "Thesis",
-        thesis: "Comparing University Students’ Pro-environmental Behavior under Different Environmental Education",
-        thesisOriginal: "多変量解析による異なる環境教育における大学生の環境配慮行動の分類と比較",
         methods: "Questionnaire research · Factor analysis · Cluster analysis",
       },
     ],
@@ -260,14 +236,19 @@ export default function Home() {
         : browserLanguage.startsWith("zh")
           ? "zh"
           : "en";
-    setLanguage(detected);
-    document.documentElement.lang = detected === "zh" ? "zh-CN" : detected;
+
+    const languageUpdate = window.setTimeout(() => setLanguage(detected), 0);
+
+    return () => window.clearTimeout(languageUpdate);
   }, []);
+
+  useEffect(() => {
+    document.documentElement.lang = language === "zh" ? "zh-CN" : language;
+  }, [language]);
 
   const selectLanguage = (nextLanguage: Language) => {
     setLanguage(nextLanguage);
     window.localStorage.setItem("site-language", nextLanguage);
-    document.documentElement.lang = nextLanguage === "zh" ? "zh-CN" : nextLanguage;
   };
 
   return (
@@ -358,8 +339,7 @@ export default function Home() {
               <article className="timeline-item" key={item.year}>
                 <div className="timeline-year">{item.year}</div>
                 <div className="timeline-detail">
-                  <h3>{item.school}</h3><p className="school-zh">{item.schoolSub}</p><p className="degree">{item.degree}</p><p className="advisor">{item.advisor}</p>
-                  <div className="thesis-block"><span>{item.thesisLabel}</span><strong>{item.thesis}</strong><p>{item.thesisOriginal}</p></div>
+                  <h3>{item.school}</h3><p className="school-zh">{item.schoolSub}</p><p className="degree">{item.degree}</p>
                   <p className="methods">{item.methods}</p>
                 </div>
               </article>
